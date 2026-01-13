@@ -1,9 +1,33 @@
 {
-  "name": "mailchimp-config-sync",
+  "name": "@dave_robinson/mailchimp-config-sync",
   "version": "1.0.0",
   "description": "Utility to copy config ( merge fields) between mailchimp audiences",
   "license": "MIT",
-  "author": "",
+  "author": "Dave Robinson",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DaveRobinson/mailchimp-config-sync.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DaveRobinson/mailchimp-config-sync/issues"
+  },
+  "homepage": "https://github.com/DaveRobinson/mailchimp-config-sync#readme",
+  "keywords": [
+    "mailchimp",
+    "audience",
+    "merge-fields",
+    "cli",
+    "sync",
+    "marketing",
+    "automation",
+    "config"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "type": "module",
   "main": "dist/index.js",
   "bin": {
