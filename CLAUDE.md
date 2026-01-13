@@ -10,6 +10,9 @@ A zero-config CLI tool for syncing configuration between Mailchimp audiences. Cu
 
 Built with TypeScript, Commander.js for CLI, and Prompts for interactive UX.
 
+**Package:** `@dave_robinson/mailchimp-config-sync` (npm scoped package)
+**Requirements:** Node.js >=20.0.0
+
 ## Development Commands
 
 ```bash
@@ -160,3 +163,36 @@ When extending to support other Mailchimp resources (interest categories, signup
 4. Add type extensions in src/types.ts if SDK methods are missing from @types
 5. Create test file in `test/` with mock factories in `test/mocks/`
 6. Follow the same error handling pattern: continue on partial failures, collect errors, report at end
+
+## CI/CD and Publishing
+
+### GitHub Actions Workflows
+
+**.github/workflows/test.yml** - Automated testing
+- **Triggers**: Pull requests to main, pushes to main, manual dispatch
+- **Matrix**: Tests on Node 20, 24, 25
+- **Steps**: Install dependencies → Run tests → Build → Generate coverage
+- **Artifacts**: Coverage report uploaded from Node 24 job (retained 30 days)
+- **fail-fast: true**: Stops all jobs if any Node version fails
+
+### Publishing to npm
+
+**Package is published as:** `@dave_robinson/mailchimp-config-sync`
+
+**Release Process:**
+1. Merge feature branch to main (version stays unchanged)
+2. On main branch: `npm version patch|minor|major` (updates package.json, creates commit + tag)
+3. Push with tags: `git push --follow-tags`
+4. Create GitHub release from the tag
+5. GitHub Action (to be created) will automatically publish to npm with provenance
+
+**Manual Publishing:**
+```bash
+npm publish
+```
+
+**Important Notes:**
+- Version bumps happen on main branch, never in feature branches
+- Provenance attestation requires publishing via GitHub Actions
+- First release (1.0.0) was published manually; future releases should use automation
+- Package has `"publishConfig": { "access": "public" }` for public scoped package
