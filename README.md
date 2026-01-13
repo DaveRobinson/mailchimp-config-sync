@@ -16,10 +16,16 @@ A zero-config CLI tool for syncing configuration between Mailchimp audiences. Cu
 
 ### Run with npx (Recommended)
 
-No installation needed! Run directly from GitHub:
+No installation needed! Run directly from npm:
 
 ```bash
-npx github:DaveRobinson/mailchimp-config-sync merge-fields
+npx @dave_robinson/mailchimp-config-sync merge-fields
+```
+
+Or compare tags between audiences:
+
+```bash
+npx @dave_robinson/mailchimp-config-sync compare-tags
 ```
 
 ### Local Development
@@ -36,6 +42,24 @@ npm run build
 node dist/index.js merge-fields
 ```
 
+## Installation
+
+### Run with npx (No Installation)
+
+```bash
+npx @dave_robinson/mailchimp-config-sync merge-fields
+```
+
+### Install Globally (Optional)
+
+```bash
+npm install -g @dave_robinson/mailchimp-config-sync
+
+# Then run without npx
+mailchimp-config-sync merge-fields
+mailchimp-config-sync compare-tags
+```
+
 ## Usage
 
 ### Basic Usage
@@ -43,7 +67,7 @@ node dist/index.js merge-fields
 Run the CLI and follow the interactive prompts:
 
 ```bash
-npx github:DaveRobinson/mailchimp-config-sync merge-fields
+npx @dave_robinson/mailchimp-config-sync merge-fields
 ```
 
 You'll be prompted for:
@@ -52,24 +76,24 @@ You'll be prompted for:
 3. Target audience (select from list)
 4. Which merge fields to copy (multi-select)
 
-### With API Key Parameter
+### With CLI Arguments
 
-Pass your API key directly to skip the prompt:
+Pass your API key and audience IDs directly:
 
 ```bash
-npx github:DaveRobinson/mailchimp-config-sync merge-fields --api-key YOUR_API_KEY-us10
+npx @dave_robinson/mailchimp-config-sync merge-fields -k YOUR_API_KEY -s SOURCE_ID -t TARGET_ID
 ```
 
-Or using the short form:
+Or skip just the API key prompt:
 
 ```bash
-npx github:DaveRobinson/mailchimp-config-sync merge-fields -k YOUR_API_KEY-us10
+npx @dave_robinson/mailchimp-config-sync merge-fields --api-key YOUR_API_KEY
 ```
 
 ### Example Session
 
 ```bash
-$ npx github:DaveRobinson/mailchimp-config-sync merge-fields
+$ npx @dave_robinson/mailchimp-config-sync merge-fields
 
 ? Enter your Mailchimp API key: ••••••••••••••••••••••••••
 
@@ -114,9 +138,9 @@ Copying 2 merge field(s)...
 1. Log in to your Mailchimp account
 2. Go to **Account > Extras > API Keys**
 3. Create a new API key or use an existing one
-4. Your API key format will be: `key-datacenter` (e.g., `abc123xyz-us10`)
+4. Your API key will include a datacenter suffix (e.g., `abc123xyz456def-us7`)
 
-The datacenter (the part after the dash) is automatically extracted from your API key.
+The datacenter suffix (the part after the dash) is automatically extracted and used to connect to the correct Mailchimp server.
 
 **Note**: This tool works with multiple audiences within the same Mailchimp account. Audiences are automatically fetched and displayed for selection - no need to manually look up IDs!
 
@@ -227,7 +251,7 @@ All Mailchimp merge field types are supported:
 Error: Invalid API key format. Expected format: key-server
 ```
 
-Make sure your API key includes the datacenter suffix (e.g., `-us10`).
+Make sure your API key includes the datacenter suffix. It should look like: `xxxxxxxxxx-xxxx` (e.g., `abc123xyz456def-us7`).
 
 ### Field Already Exists
 
